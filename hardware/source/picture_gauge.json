@@ -1,0 +1,86 @@
+{
+ "model": "model.json",
+ "out": "out_gauge",
+ "looks": {
+  "tray": "teal",
+  "shelf": "blue",
+  "gauge_base": "blue",
+  "target": "blue",
+  "strap": "blue",
+  "steel_plate": "steel",
+  "sensor": "metal",
+  "probe": "steel",
+  "panel": "solar_panel",
+  "battery": "lipo",
+  "radio": "pcb_black",
+  "lora": "pcb_black",
+  "board": "pcb",
+  "*_plug": "cream",
+  "heat_switch": "cream"
+ },
+ "exploded": {
+  "axis": "-y",
+  "view": [
+   0.75,
+   -1,
+   0.55
+  ],
+  "hide": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "shelf",
+   "battery",
+   "heat_switch",
+   "board",
+   "radio",
+   "lora",
+   "*_plug",
+   "panel"
+  ],
+  "rows": [
+   "gauge_cover",
+   "strap",
+   "sensor",
+   "steel_plate",
+   "probe",
+   [
+    "gauge_base",
+    "target"
+   ]
+  ],
+  "labels": {
+   "gauge_cover": [
+    "Gauge cover",
+    "printed"
+   ],
+   "strap": [
+    "Strap",
+    "printed"
+   ],
+   "sensor": [
+    "Position sensor",
+    "KTR-10, 10 mm, spring return"
+   ],
+   "probe": [
+    "Temperature probe",
+    "DS18B20, 6 × 50 mm"
+   ],
+   "steel_plate": [
+    "Steel plate",
+    "stainless, 20 × 20 × 3 mm"
+   ],
+   "gauge_base": [
+    "Gauge base",
+    "printed"
+   ],
+   "target": [
+    "Target block",
+    "printed"
+   ]
+  }
+ }
+}

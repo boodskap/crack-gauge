@@ -1,0 +1,31 @@
+partdown 3
+part "Gauge cover" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  param height = 39 mm in 35..47 mm "Height above the wall"
+  param from_wall = 1.5 mm in 1..3 mm "Gap to the wall, for the foam strip"
+  let wall = 2.4 mm
+  let x0 = -46 mm
+  let x1 = 95 mm
+  let half_in = 31.3 mm
+  // Outside, with a sloped edge that sheds rain
+  sketch low on xy(from_wall) { outline = rect(x1 - x0, 2 * (half_in + wall), center: [(x0 + x1) / 2, 0], corner: 6 mm) }
+  box = extrude(low, height - from_wall)
+  rim = chamfer(edges(box.top, box.sides), 5 mm)
+  // Room inside. Nothing in it touches the target block, also when the crack moves
+  sketch room_plan on xy(height - 7.4 mm) { room = rect(x1 - x0 - 2 * wall, 2 * half_in, center: [(x0 + x1) / 2, 0], corner: 3.6 mm) }
+  room = cut(room_plan, depth: height)
+  // The roof inside slopes like the outside, so that it prints without supports
+  sketch attic_low on xy(height - 7.5 mm) { a = rect(x1 - x0 - 2 * wall, 2 * half_in, center: [(x0 + x1) / 2, 0], corner: 3.6 mm) }
+  sketch attic_high on xy(height - wall) { a = rect(x1 - x0 - 2 * wall - 10 mm, 2 * half_in - 10 mm, center: [(x0 + x1) / 2, 0], corner: 1 mm) }
+  attic = cut(loft: [attic_low, attic_high])
+  // Screws into the gauge base only
+  top_screws = hole(box.back, at: [[13 mm, 4 mm], [-7 mm, 4 mm]], d: 2.8 mm)
+  // Way out for the two cables, at the end away from the crack
+  sketch notch_plan on yz(x0) { notch = slot(from: [0, 0], to: [0, 5.5 mm], width: 11 mm) }
+  notch = cut(notch_plan, depth: 20 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(box.top, at: [0, 0])
+}

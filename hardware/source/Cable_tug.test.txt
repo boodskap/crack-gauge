@@ -1,0 +1,71 @@
+{
+ "title": "Hard tug on a cable",
+ "format": "5.159",
+ "target": 2,
+ "body": "shelf",
+ "inputs": [],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1v4novq2166136261;axis=z;parts=4q21q,1,0 5gjkq,1,0 7p61f,1,0 acm94,1,0 bepmm,1,0 bo0cc,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 n3jws,1,0 o6syr,1,0 ojxsz,1,1 p1bpw,1,0 rvfg0,1,0 stak5,1,0 t6jaz,1,0 uojy0,5,0 xv9kv,4,0 yud2a,1,0;ojxsz:contact=-37,37,-37,37 -23,50,-23,23 -54,0,0,0;#=faxcqb",
+  "strength": "formed=",
+  "answer": "source=d1v4novq2166136261;axis=z;solid=1670530450;strength=659105551;up=[0,0,1];asked=2905107359;seconds=18"
+ },
+ "partBox": [
+  [-37,-23,-54],
+  [37,50,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-22.25] to [-19.75,50,-17.75] 0t7z-c520-314-y59q-miyy-@h7p6"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-22.25] to [24.25,50,-17.75] 0t7z-nsam-314-k7zj-cwzv-@ha09"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-47.25] to [24.25,50,-42.75] 0t7z-em1k-314-miyy-y59q-@ig4b"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-47.25] to [-19.75,50,-42.75] 0t7z-lbb2-314-cwzv-k7zj-@b0qs"
+   ]
+  },
+  {
+   "name": "Wall left",
+   "faces": [
+    "body flat [0,1,0] from [-37,50,-54] to [-12,50,0] 0t7z-m3x4-98-bfgb-@6ri4"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Wall right",
+   "faces": [
+    "body flat [0,1,0] from [12,50,-54] to [37,50,0] 0t7z-s0yb-98-v2ei-@6ri4"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on the tie",
+   "faces": [
+    "tie_groove flat [0,0,1] from [-5.5,13,-2.5] to [5.5,19,-2.5] 0t7z-lpm3-100-@xjbc"
+   ],
+   "force": [0,0,"-100 N"],
+   "supports": false
+  }
+ ]
+}

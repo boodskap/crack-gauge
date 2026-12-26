@@ -1,0 +1,243 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "tray": "teal",
+  "shelf": "blue",
+  "gauge_base": "blue",
+  "target": "blue",
+  "strap": "blue",
+  "steel_plate": "steel",
+  "sensor": "metal",
+  "probe": "steel",
+  "panel": "solar_panel",
+  "battery": "lipo",
+  "radio": "pcb_black",
+  "lora": "pcb_black",
+  "board": "pcb",
+  "*_plug": "cream",
+  "heat_switch": "cream"
+ },
+ "cutaway": {
+  "hide": [
+   "gauge_cover"
+  ],
+  "cut": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "shelf",
+   "panel"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.5,
+   -1,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "wall_left",
+    "box": [
+     113.5,
+     12,
+     240
+    ],
+    "at": [
+     -3.25,
+     56,
+     -42
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "wall_right",
+    "box": [
+     70,
+     12,
+     240
+    ],
+    "at": [
+     91.5,
+     56,
+     -42
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "crack",
+    "box": [
+     3,
+     12.4,
+     240
+    ],
+    "at": [
+     55,
+     55.8,
+     -42
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery",
+    "r"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "one plug for the gauge",
+    "l"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray",
+    "l"
+   ],
+   "shelf": [
+    "Shelf",
+    "four wall screws",
+    "l"
+   ],
+   "gauge_base": [
+    "Gauge base",
+    "screwed to one side",
+    "l"
+   ],
+   "sensor": [
+    "Position sensor",
+    "its rod follows the gap",
+    "l"
+   ],
+   "probe": [
+    "Temperature probe",
+    "touches the sensor",
+    "l"
+   ],
+   "target": [
+    "Target block",
+    "screwed to the other side",
+    "r"
+   ],
+   "steel_plate": [
+    "Steel plate",
+    "the rod rests on it",
+    "r"
+   ],
+   "crack": [
+    "The crack",
+    "the case stays beside it",
+    "l"
+   ]
+  }
+ },
+ "exploded": {
+  "view": [
+   0.6,
+   -1,
+   0.5
+  ],
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "radio",
+    "lora"
+   ],
+   [
+    "battery_plug",
+    "solar_plug",
+    "heat_plug",
+    "gauge_plug"
+   ],
+   "board",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "shelf"
+  ],
+  "hide": [
+   "gauge_base",
+   "gauge_cover",
+   "sensor",
+   "strap",
+   "probe",
+   "target",
+   "steel_plate"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers, wire sleeve",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840",
+    "runs the program",
+    "r"
+   ],
+   "lora": [
+    "LoRa radio",
+    "Wio-SX1262, same kit",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "hardware/pcb",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "shelf": [
+    "Shelf",
+    "printed"
+   ]
+  }
+ }
+}

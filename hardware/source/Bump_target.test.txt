@@ -1,0 +1,55 @@
+{
+ "title": "Bump while fitting",
+ "format": "5.159",
+ "target": 2,
+ "body": "target",
+ "inputs": [
+  "target.axis_z"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1v4novq2166136261;axis=z;parts=4q21q,1,0 5gjkq,1,0 acm94,1,0 bepmm,1,1 bo0cc,1,0 bvfjw,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 n3jws,1,0 o6syr,1,1 ojxsz,1,0 p1bpw,1,0 rvfg0,1,0 stak5,1,0 t6jaz,1,0 uojy0,5,0 xv9kv,4,0 yud2a,1,1;bepmm:contact=-10,21,-3,0 -29,29,-10,10 0,29,7,27;o6syr:contact=-10,21,-10,21 -29,29,-29,29 0,29,1.5,29;yud2a:contact=-10,21,-10,-3 -29,29,-9,9 0,29,8,26;o6syr:material=ASA;target.axis_z @ target.axis_z:mm1:17 @ target.axis_z=17;bepmm:layout=400,0,-1.5,0,17,31,58,29;o6syr:layout=9500,0,-34.5,0,20.3,31,58,29;#=64ddsf",
+  "touches": "0=0.93;0:o6syr=0.93;1=0.94;1:o6syr=0.94;2=0;3=1;3:bepmm=0.96;3:o6syr=1",
+  "strength": "formed=",
+  "answer": "source=d1v4novq2166136261;axis=z;solid=1443934587;strength=1595137512;up=[0,1,0];asked=1376768959;seconds=11"
+ },
+ "partBox": [
+  [-10,-29,0],
+  [21,29,29]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "wall_screws hole [0,0,-1] from [-2.25,20.25,0] to [2.25,24.75,7] 0t7z-o4ff-314-4hvn-@0jqb"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "wall_screws hole [0,0,-1] from [-2.25,-24.75,0] to [2.25,-20.25,7] 0t7z-m3x4-314-gaq2-@ep7g"
+   ]
+  },
+  {
+   "name": "Wall",
+   "faces": [
+    "foot flat [0,0,-1] from [-10,-29,0] to [21,29,0] 0t7z-lpm3-98-@oor3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rod",
+   "faces": [
+    "pocket flat [-1,0,0] from [0,-10.2,6.8] to [0,10.2,29] 0t7z-lpm3-100-@onhe"
+   ],
+   "force": ["50 N",0,0],
+   "supports": false
+  }
+ ]
+}

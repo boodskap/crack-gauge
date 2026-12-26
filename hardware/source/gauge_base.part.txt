@@ -1,0 +1,42 @@
+partdown 3
+part "Gauge base" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param seat = 8 mm in 7.5..12 mm "Height of the sensor's seat above the wall"
+  param body_w = 18 mm in 17..22 mm "Sensor body, width and height"
+  param probe_d = 6 mm in 5..7 mm "Temperature probe"
+  let half_w = 31 mm
+  let pillar_in = body_w / 2 + 0.3 mm
+
+  // Plate on the wall, on one side of the crack
+  sketch plate_plan on xy { outline = polygon([[-24 mm, -half_w], [22 mm, -half_w], [22 mm, half_w], [-24 mm, half_w]], corner: 3 mm) }
+  plate = extrude(plate_plan, seat)
+  // Two pillars guide the sensor and take the strap's screws
+  sketch pillar_plan on plate.top {
+    right = rect(16 mm, 10 mm, center: [0, pillar_in + 5 mm], corner: 1.5 mm)
+    left = rect(16 mm, 10 mm, center: [0, -pillar_in - 5 mm], corner: 1.5 mm)
+  }
+  pillars = extrude(pillar_plan, body_w - 0.6 mm)
+  strap_pilots = hole(pillars.end, at: [[0, pillar_in + 5 mm], [0, -pillar_in - 5 mm]], d: 2.5 mm, depth: 12 mm)
+  // why: both wall screws and the glue line lie on x = 0, so the plastic can grow with heat without moving the sensor
+  wall_screws = hole(plate.top, at: [[0, 25.2 mm], [0, -25.2 mm]], d: 4.5 mm)
+  // Groove for a line of epoxy under the sensor
+  sketch glue_plan on plate.top { glue = rect(4 mm, 14 mm) }
+  glue_line = cut(glue_plan, depth: 0.6 mm)
+  // The temperature probe lies in this groove and touches the sensor's metal from below
+  sketch probe_plan on plate.top { groove = slot(from: [14 mm, -23 mm], to: [14 mm, 28.2 mm], width: probe_d + 0.4 mm) }
+  probe_groove = cut(probe_plan, depth: probe_d)
+  // Slots for a cable tie that holds the cables
+  sketch tie_plan on plate.top { slots = repeat(rect(6 mm, 2.6 mm), at: [[-18.5 mm, 6 mm], [-18.5 mm, -6 mm]]) }
+  tie_slots = cut(tie_plan)
+  sketch tie_groove_plan on xy(2.2 mm) { groove = rect(6 mm, 14.6 mm, center: [-18.5 mm, 0]) }
+  tie_groove = cut(tie_groove_plan, depth: 5 mm)
+  // Pilots for the cover's M2.5 x 10 mm screws
+  top_pilots = hole(plate.back, at: [[13 mm, 4 mm], [-7 mm, 4 mm]], d: 2.1 mm, depth: 8 mm)
+  bottom_pilots = hole(plate.front, at: [[-13 mm, 4 mm], [7 mm, 4 mm]], d: 2.1 mm, depth: 8 mm)
+
+  frame wall = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,46 @@
+{
+ "title": "Strap holds for years",
+ "format": "5.159",
+ "target": 2,
+ "body": "strap",
+ "inputs": [],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1v4novq2166136261;axis=z;parts=4q21q,1,0 5gjkq,1,0 7p61f,1,0 acm94,1,0 bepmm,1,0 bo0cc,1,0 bvfjw,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 n3jws,1,0 o6syr,1,1 ojxsz,1,0 rvfg0,1,0 stak5,1,0 t6jaz,1,1 uojy0,5,0 xv9kv,4,0 yud2a,1,1;o6syr:contact=-7,7,-7,7 -18.8,18.8,-18.8,18.8 0,7,0,7;t6jaz:contact=-7,7,-7,7 -18.8,18.8,-18.8,18.8 0,7,0,0;yud2a:contact=-7,7,-7,7 -18.8,18.8,-9,9 0,7,0,0;o6syr:material=ASA;t6jaz:layout=2850,0,-1,0,-13.3,14,37.6,7;yud2a:layout=1370,0,18,0,-9,14,37.6,7;o6syr:layout=9500,0,24.5,0,-5.8,14,37.6,7;#=1r7a02p",
+  "touches": "0=1;0:o6syr=1;1=1;1:o6syr=1;2=1;2:t6jaz=1;2:yud2a=1;2:o6syr=1",
+  "strength": "formed=",
+  "answer": "source=d1v4novq2166136261;axis=z;solid=2955990944;strength=3294600712;up=[0,1,0];asked=1369029129;seconds=11"
+ },
+ "partBox": [
+  [-7,-18.8,0],
+  [7,18.8,7]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": "315576000 s",
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screws hole [0,0,-1] from [-1.7,12.6,0.6] to [1.7,16,7] 0t7z-o4ff-314-3pkm-@p8lg"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screws hole [0,0,-1] from [-1.7,-16,0.6] to [1.7,-12.6,7] 0t7z-m3x4-314-hmen-@qtuz"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Sensor pushes back",
+   "faces": [
+    "pad flat [0,0,-1] from [-7,-8.5,0] to [7,8.5,0] 0t7z-lpm3-100-@m3b4"
+   ],
+   "force": [0,0,"10 N"],
+   "supports": false
+  }
+ ]
+}

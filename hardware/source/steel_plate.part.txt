@@ -1,0 +1,10 @@
+partdown 3
+part "Steel plate" {
+  bought
+  designation "Stainless steel flat bar 20 x 3 mm, a 20 mm piece"
+  material "304 stainless"
+  color "#aeb4b8"
+  sketch plan on xy { outline = rect(20 mm, 20 mm) }
+  body = extrude(plan, 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

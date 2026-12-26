@@ -1,0 +1,18 @@
+partdown 3
+part "Displacement sensor" {
+  bought
+  designation "KTR-10 spring-return linear position sensor, 5 kohm, 1 m cable"
+  mass 80 g
+  color "#9aa3ab"
+  // rough: 18 x 18 mm body and 5 mm rod as sellers state. The body's length, the tip and the cable outlet are our guess
+  param rod_out = 17 mm in 11..24 mm "Rod outside the body"
+  sketch body_plan on yz(-14 mm) { outline = rect(18 mm, 18 mm, corner: 1.5 mm) }
+  body = extrude(body_plan, 53 mm)
+  sketch rod_plan on yz(38 mm) { rod = circle(d: 5 mm) }
+  rod = extrude(rod_plan, rod_out)
+  sketch tip_half on xz { half = path([39 mm + rod_out - 3 mm, 0], line([39 mm + rod_out, 0]), arc([39 mm + rod_out - 3 mm, 3 mm], center: [39 mm + rod_out - 3 mm, 0], way: ccw)) }
+  tip = revolve(tip_half, axis: x)
+  sketch outlet_plan on yz(-20 mm) { boot = circle(d: 7 mm) }
+  outlet = extrude(outlet_plan, 7 mm)
+  frame foot = place(origin: [0, 0, -9 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

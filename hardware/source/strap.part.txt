@@ -1,0 +1,17 @@
+partdown 3
+part "Sensor strap" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param span = 28.6 mm in 27..34 mm "Between the screws"
+  // Raised pad that rests on the sensor
+  sketch pad_plan on xy { pad = rect(14 mm, 17 mm, corner: 1 mm) }
+  pad = extrude(pad_plan, 1 mm)
+  // Presses the sensor onto its glue line. It bends a little, which keeps it tight
+  sketch plan on xy(0.6 mm) { outline = rect(14 mm, span + 9 mm, corner: 2 mm) }
+  bar = extrude(plan, 6.4 mm)
+  screws = hole(bar.top, at: [[0, span / 2], [0, -span / 2]], d: 3.4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [0, 0])
+}

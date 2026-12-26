@@ -1,0 +1,26 @@
+partdown 3
+part "Target block" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param axis_z = 17 mm in 16..23 mm "Height of the rod above the wall"
+  param plate_t = 3 mm in 2..4 mm "Thickness of the steel plate"
+  // x = 0 is the back of the steel plate
+  // Foot on the wall, on the other side of the crack
+  sketch foot_plan on xy { outline = polygon([[-10 mm, -29 mm], [21 mm, -29 mm], [21 mm, 29 mm], [-10 mm, 29 mm]], corner: 3 mm) }
+  foot = extrude(foot_plan, 7 mm)
+  // Upright that the plate is glued to, with a lip on both sides
+  sketch post_plan on xy(5 mm) { outline = rect(14 mm + plate_t, 25 mm, center: [(14 mm - plate_t) / 2, 0], corner: 1 mm) }
+  post = extrude(post_plan, axis_z + 7 mm)
+  sketch pocket_plan on xy(axis_z - 10.2 mm) { pocket = rect(plate_t + 4 mm, 20.4 mm, center: [-(plate_t + 4 mm) / 2, 0]) }
+  pocket = cut(pocket_plan, depth: 40 mm, from: -40 mm)
+  // Rounded foot of the post, so that the rod's steady push does not bend it over the years
+  root = fillet(edges(foot.top, post.right, concave), 5 mm)
+  // why: the wall screws lie in line with the back of the steel plate, so the plastic's growth with heat does not move it
+  // They stay clear of the rounded foot, so that their heads lie flat
+  wall_screws = hole(foot.top, at: [[0, 22.5 mm], [0, -22.5 mm]], d: 4.5 mm)
+  frame wall = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_seat = place(origin: [0, 0, axis_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}
